@@ -1,0 +1,30 @@
+---
+import Carte from './Carte.astro';
+import { experiences } from '../data/experiences';
+---
+
+<section class="section experiences" aria-labelledby="experiences-titre">
+	<h2 id="experiences-titre" data-reveal>Réalisations</h2>
+
+	<div class="grille">
+		{experiences.map((experience) => <Carte experience={experience} />)}
+	</div>
+</section>
+
+<style>
+	h2 {
+		margin-bottom: 2.5rem;
+	}
+
+	.grille {
+		display: grid;
+		gap: 2rem;
+	}
+
+	@media (min-width: 48rem) {
+		.grille {
+			grid-template-columns: 1fr 1fr;
+			gap: 2.5rem;
+		}
+	}
+</style>

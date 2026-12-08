@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-nj.png';
+---
+
+<header class="hero section">
+	<div class="hero__texte">
+		<p class="hero__sur-titre">Toulouse · développeur indépendant</p>
+		<h1>Nicolas Jarach</h1>
+		<p class="hero__accroche">
+			Je fabrique des outils numériques à la taille de votre entreprise. Je m'appuie sur les technologies simples, fiables et accessibles pour
+			vous fournir des solutions dont vous avez vraiment besoin.
+		</p>
+		<p class="hero__trio">Créer · Améliorer · Automatiser</p>
+	</div>
+
+	<div class="hero__logo">
+		<Image src={logo} alt="Logo NJ, monogramme de Nicolas Jarach" width={180} height={180} densities={[1, 2]} loading="eager" fetchpriority="high" />
+	</div>
+</header>
+
+<style>
+	.hero {
+		display: grid;
+		gap: 2.5rem;
+		align-items: center;
+		padding-top: 5rem;
+	}
+
+	.hero__sur-titre {
+		font-size: 0.9rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--encre-douce);
+		margin-bottom: 0.5rem;
+	}
+
+	h1 {
+		font-size: clamp(2.4rem, 9vw, 4.5rem);
+		margin-bottom: 1.5rem;
+	}
+
+	.hero__accroche {
+		font-size: 1.2rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.hero__trio {
+		color: var(--encre-douce);
+		padding-top: 1rem;
+		border-top: 1px solid var(--encre);
+		display: inline-block;
+		margin: 0;
+	}
+
+	.hero__logo {
+		width: min(40vw, 180px);
+	}
+
+	.hero__logo :global(img) {
+		border-radius: 50%;
+		/* le blanc autour du logo se fond dans le papier */
+		mix-blend-mode: multiply;
+	}
+
+	@media (min-width: 48rem) {
+		.hero {
+			grid-template-columns: 1fr auto;
+			gap: 4rem;
+			min-height: min(80vh, 42rem);
+		}
+	}
+</style>

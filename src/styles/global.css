@@ -1,0 +1,170 @@
+/* ------------------------------------------------------------------
+   Variables
+   ------------------------------------------------------------------ */
+:root {
+	--papier: #f3ead2;
+	--papier-fonce: #e9dfc4;
+	--carte: #fbf6e8;
+	--encre: #2b2118;
+	--encre-douce: #5c4a38;
+	--accent: #1f4a7a; /* bleu encre, rappel du logo NJ */
+	--accent-clair: #dfe7ef;
+
+	--police-texte: 'Courier Prime', 'Courier New', monospace;
+	--police-titre: 'Special Elite', 'Courier Prime', 'Courier New', monospace;
+
+	--lecture: 65ch;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background-color: var(--papier);
+	/* Grain de papier très discret (bruit SVG, < 1 Ko) */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .13 0 0 0 0 .09 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+	color: var(--encre);
+	font-family: var(--police-texte);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--police-titre);
+	font-weight: 400;
+	line-height: 1.2;
+	margin: 0 0 0.6em;
+}
+
+h2 {
+	font-size: clamp(1.6rem, 4vw + 0.5rem, 2.3rem);
+}
+
+p {
+	margin: 0 0 1em;
+	max-width: var(--lecture);
+}
+
+a {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* Section générique */
+.section {
+	padding: 4rem 1.25rem;
+	max-width: 68rem;
+	margin: 0 auto;
+}
+
+@media (min-width: 48rem) {
+	.section {
+		padding: 6rem 2rem;
+	}
+}
+
+/* Bouton façon étiquette tamponnée */
+.bouton {
+	display: inline-block;
+	padding: 0.75rem 1.5rem;
+	background: var(--accent);
+	color: var(--papier);
+	font-family: var(--police-titre);
+	font-size: 1.1rem;
+	text-decoration: none;
+	border-radius: 3px;
+	box-shadow: 3px 3px 0 var(--encre);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bouton:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 var(--encre);
+}
+
+.bouton:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 var(--encre);
+}
+
+/* Utilitaire accessibilité */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Marqueur TODO bien visible */
+.todo {
+	background: #ffe27a;
+	color: var(--encre);
+	padding: 0 0.3em;
+	font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   Apparition douce au scroll (activée seulement si JS présent)
+   ------------------------------------------------------------------ */
+.js [data-reveal] {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js [data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+	.js [data-reveal] {
+		opacity: 1;
+		transform: none;
+	}
+}

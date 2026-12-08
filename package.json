@@ -12,6 +12,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

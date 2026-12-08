@@ -1,0 +1,92 @@
+---
+const services = [
+	'Sites vitrines et e-commerce',
+	'Automatisation et outils métier',
+	'Maintenance et dépannage',
+	'Conseil et accompagnement sur l’IA générative',
+];
+---
+
+<section class="section activite" aria-labelledby="activite-titre">
+	<div class="colonne" data-reveal>
+		<h2 id="activite-titre">Ma mission</h2>
+
+		<p>
+			Développeur depuis maintenant 4 ans, j’accompagne les indépendants, les artisans et les
+			petites entreprises dans leur développement numérique : site vitrine, e-commerce,
+			automatisation, création, maintenance… ou ce projet qui vous trotte dans la tête depuis des
+			mois.
+		</p>
+		<p>
+			L’IA générative a changé la façon de développer. Les grandes entreprises en profitent déjà
+			à plein. Ma mission : mettre ces outils au service de ceux qui n’ont pas besoin d’un système
+			complexe et coûteux, pour livrer des solutions plus vite et plus simplement.
+		</p>
+
+		<ul class="services">
+			{services.map((s) => <li>{s}</li>)}
+		</ul>
+	</div>
+
+	<aside class="outils" aria-labelledby="outils-titre" data-reveal>
+		<h3 id="outils-titre">Mes outils</h3>
+		<p>
+			Au quotidien : PHP, Symfony, htmx. Mais tous les outils sont valables, je choisis celui qui
+			convient au projet : WordPress, Squarespace, Java, Angular, Python, Docker…
+		</p>
+	</aside>
+</section>
+
+<style>
+	.activite {
+		display: grid;
+		gap: 2.5rem;
+		align-items: start;
+	}
+
+	.services {
+		list-style: none;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+
+	.services li {
+		padding-left: 1.6rem;
+		position: relative;
+		margin-bottom: 0.3rem;
+	}
+
+	.services li::before {
+		content: '—';
+		position: absolute;
+		left: 0;
+		color: var(--accent);
+	}
+
+	.outils {
+		border: 1px solid var(--encre);
+		padding: 1.25rem 1.5rem;
+		font-size: 0.95rem;
+		max-width: 26rem;
+	}
+
+	.outils h3 {
+		font-size: 1.1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.outils p {
+		margin: 0;
+	}
+
+	@media (min-width: 64rem) {
+		.activite {
+			grid-template-columns: minmax(0, 1fr) 20rem;
+			gap: 4rem;
+		}
+
+		.outils {
+			margin-top: 4.5rem;
+		}
+	}
+</style>

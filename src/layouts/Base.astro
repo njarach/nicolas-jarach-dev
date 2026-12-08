@@ -1,0 +1,72 @@
+---
+import '@fontsource/courier-prime/latin-400.css';
+import '@fontsource/courier-prime/latin-700.css';
+import '@fontsource/special-elite/latin-400.css';
+import '../styles/global.css';
+
+import { getImage } from 'astro:assets';
+import banniere from '../assets/banniere.png';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+
+// L'image Open Graph a besoin d'une URL absolue : elle n'est générée que si `site` est défini
+// dans astro.config.mjs.
+const ogImage = Astro.site
+	? new URL((await getImage({ src: banniere, width: 1200, format: 'jpg' })).src, Astro.site)
+	: null;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#f3ead2" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		{canonical && <link rel="canonical" href={canonical} />}
+
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonical && <meta property="og:url" content={canonical} />}
+		{ogImage && <meta property="og:image" content={ogImage} />}
+
+		<!-- Active les apparitions au scroll uniquement si JS est disponible -->
+		<script is:inline>document.documentElement.classList.add('js');</script>
+	</head>
+	<body>
+		<slot />
+
+		<script>
+			// Apparition douce au scroll. Rien ne bouge si l'utilisateur préfère réduire les animations.
+			const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+			const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (reduit || !('IntersectionObserver' in window)) {
+				elements.forEach((el) => el.classList.add('is-visible'));
+			} else {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-visible');
+								observer.unobserve(entry.target);
+							}
+						}
+					},
+					{ rootMargin: '0px 0px -10% 0px' },
+				);
+				elements.forEach((el) => observer.observe(el));
+			}
+		</script>
+	</body>
+</html>

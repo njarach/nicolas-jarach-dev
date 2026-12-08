@@ -1,0 +1,71 @@
+---
+import { CONTACT_EMAIL, PROFILS } from '../data/site';
+
+const emailManquant = CONTACT_EMAIL === 'TODO';
+---
+
+<section class="section contact" aria-labelledby="contact-titre">
+	<div class="encart" data-reveal>
+		<h2 id="contact-titre">On en parle ?</h2>
+		<p>
+			Un projet, une idée encore floue, ou un tableur qui vous rend chèvre ? Écrivez-moi, on
+			regarde ensemble ce qui est vraiment utile.
+		</p>
+
+		<p>
+			{
+				emailManquant ? (
+					<span class="todo">TODO : adresse email à renseigner dans src/data/site.ts</span>
+				) : (
+					<a class="bouton" href={`mailto:${CONTACT_EMAIL}`}>
+						Écrire un email
+					</a>
+				)
+			}
+		</p>
+
+		{
+			PROFILS.length > 0 && (
+				<ul class="profils">
+					{PROFILS.map((p) => (
+						<li>
+							<a href={p.url} rel="me">
+								{p.nom}
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</section>
+
+<footer class="pied">
+	<p>© {new Date().getFullYear()} Nicolas Jarach · Toulouse · aucun cookie, aucun traceur</p>
+</footer>
+
+<style>
+	.encart {
+		border-top: 1px solid var(--encre);
+		padding-top: 3rem;
+	}
+
+	.profils {
+		list-style: none;
+		display: flex;
+		gap: 1.5rem;
+		padding: 0;
+		margin: 1.5rem 0 0;
+	}
+
+	.pied {
+		text-align: center;
+		padding: 2rem 1.25rem 3rem;
+		font-size: 0.85rem;
+		color: var(--encre-douce);
+	}
+
+	.pied p {
+		margin: 0 auto;
+	}
+</style>
