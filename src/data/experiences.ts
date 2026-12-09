@@ -36,9 +36,9 @@ export const experiences: Experience[] = [
 		id: 'jean-luc-delblat',
 		titre: 'Jean-Luc Delblat',
 		periode: '2026 · mission ponctuelle',
-		accroche: 'Le site d’un grand reporter : des années de reportages, de livres et de documentaires, rangés pour qu’on s’y retrouve.',
+		accroche: 'Des années de reportage, livres et documentaires.',
 		description:
-			'Mise en ligne du site sous WordPress pour l’écrivain et auteur-réalisateur de JLD Productions. Je continue de suivre le projet et d’aider sur le contenu.',
+			'Mise en ligne du site sous WordPress pour l’écrivain, journaliste et réalisateur Jean-Luc Delblat. Je continue de suivre le projet et d’aider sur le contenu.',
 		technos: ['WordPress'],
 		visuel: jeanLucDelblat,
 		alt: 'Page d’accueil du site de Jean-Luc Delblat, écrivain, grand reporter et auteur-réalisateur',
