@@ -1,0 +1,98 @@
+---
+import EtudeDeCas from '../../layouts/EtudeDeCas.astro';
+
+const meta = [
+	{ label: 'Rôle', valeur: 'Développeur — conception, développement, mise en production, maintenance' },
+	{ label: 'Période', valeur: 'Septembre 2022 → décembre 2025' },
+	{ label: 'Contexte', valeur: 'Alternance, puis freelance' },
+	{ label: 'Stack', valeur: 'Symfony, PHP, Doctrine, MySQL, Twig, htmx, API PrestaShop' },
+];
+
+const reperes = [
+	{ valeur: '3 ans', label: 'en production' },
+	{ valeur: '4', label: 'modules métier' },
+	{ valeur: '1', label: 'application, de A à Z' },
+];
+---
+
+<EtudeDeCas
+	titre="Une application de gestion logistique pour un e‑commerce de 10 000 références"
+	surTitre="Étude de cas · ALM Automation"
+	chapeau="Stocks, commandes fournisseurs, recouvrement, imports PrestaShop : un seul outil pour les opérations quotidiennes d’un e-commerce. Conçu, mis en production et maintenu pendant trois ans."
+	description="Conception, mise en production et maintenance d’une application Symfony de gestion logistique pour un e-commerce de plus de 10 000 références."
+	meta={meta}
+	reperes={reperes}
+>
+	<h2>Le contexte</h2>
+	<p>
+		Derrière la vitrine d’un e-commerce de plus de 10 000 références, il faut suivre les stocks,
+		passer les commandes aux fournisseurs, relancer les impayés et garder PrestaShop aligné avec
+		la réalité. Autant d’opérations qui vivaient dans des outils séparés, avec beaucoup de saisie
+		manuelle et peu de traçabilité.
+	</p>
+	<p>
+		J’ai rejoint le projet en alternance en septembre 2022, puis continué en freelance.
+		L’application a été développée, mise en production et maintenue jusqu’en décembre 2025.
+	</p>
+
+	<h2>Ce que fait l’application</h2>
+	<div class="etude__modules">
+		<div>
+			<h3>Stocks</h3>
+			<p>Entrées, sorties et disponibilité réelle des références.</p>
+		</div>
+		<div>
+			<h3>Commandes fournisseurs</h3>
+			<p>Préparation des commandes de réassort et suivi des réceptions.</p>
+		</div>
+		<div>
+			<h3>Recouvrement</h3>
+			<p>Suivi des factures en attente et des relances.</p>
+		</div>
+		<div>
+			<h3>Imports PrestaShop</h3>
+			<p>Produits et commandes récupérés via l’API, sans double saisie.</p>
+		</div>
+	</div>
+
+	<h2>Trois décisions techniques</h2>
+	<ol class="etude__decisions">
+		<li>
+			<h3>Rendre le HTML côté serveur, pas un SPA.</h3>
+			<p>
+				Twig pour les pages, htmx pour les interactions ponctuelles. Une application interne
+				n’a pas besoin d’un framework front complet : moins de code, moins de dépendances, et
+				un projet plus simple à reprendre dans deux ans.
+			</p>
+		</li>
+		<li>
+			<h3>Passer par l’API PrestaShop plutôt que lire sa base.</h3>
+			<p>
+				L’API est un contrat public, la base ne l’est pas. Le jour où PrestaShop évolue,
+				l’application ne casse pas au premier changement de schéma.
+			</p>
+		</li>
+		<li>
+			<h3>Doctrine et des migrations pour le schéma.</h3>
+			<p>
+				Chaque évolution de la base est un fichier versionné et rejouable. Les environnements
+				restent alignés et une mise en production ne dépend pas de la mémoire de quelqu’un.
+			</p>
+		</li>
+	</ol>
+
+	<h2>Le résultat</h2>
+	<p>
+		Les flux qui se faisaient à la main sont automatisés, les erreurs de saisie ont diminué et
+		chaque opération laisse une trace. L’application a tourné en production jusqu’en décembre
+		2025.
+	</p>
+
+	<h2>Ce que j’en retire</h2>
+	<p>
+		Trois ans sur la même application, c’est ce qui m’a appris à travailler dans du code qui vit :
+		ajouter une fonctionnalité sans casser les autres, comprendre une régression, documenter pour
+		plus tard. C’est aussi là que j’ai compris qu’un outil interne réussi ne se mesure pas à sa
+		beauté, mais au nombre de choses qu’on n’a plus à faire à la main.
+	</p>
+</EtudeDeCas>

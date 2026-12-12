@@ -1,0 +1,193 @@
+---
+import Base from './Base.astro';
+import Contact from '../components/Contact.astro';
+
+interface MetaItem {
+	label: string;
+	valeur: string;
+}
+
+interface Repere {
+	valeur: string;
+	label: string;
+}
+
+interface Props {
+	titre: string;
+	surTitre: string;
+	chapeau: string;
+	description: string;
+	meta: MetaItem[];
+	reperes?: Repere[];
+}
+
+const { titre, surTitre, chapeau, description, meta, reperes = [] } = Astro.props;
+---
+
+<Base title={`${titre} — Nicolas Jarach`} description={description}>
+	<article class="section etude">
+		<a class="etude__retour" href="/#realisations">← Retour aux réalisations</a>
+
+		<p class="etude__sur-titre">{surTitre}</p>
+		<h1>{titre}</h1>
+		<p class="etude__chapeau">{chapeau}</p>
+
+		<dl class="etude__meta">
+			{
+				meta.map((item) => (
+					<div>
+						<dt>{item.label}</dt>
+						<dd>{item.valeur}</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		{
+			reperes.length > 0 && (
+				<ul class="etude__reperes">
+					{reperes.map((r) => (
+						<li>
+							<strong>{r.valeur}</strong>
+							<span>{r.label}</span>
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		<slot />
+
+		<p class="etude__suite">
+			<a href="/#realisations">← Voir les autres réalisations</a>
+		</p>
+	</article>
+
+	<Contact />
+</Base>
+
+<style>
+	.etude {
+		max-width: 52rem;
+	}
+
+	.etude__retour {
+		display: inline-block;
+		margin-bottom: 2.5rem;
+		font-size: 0.9rem;
+	}
+
+	.etude__sur-titre {
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.85rem;
+		color: var(--encre-douce);
+	}
+
+	h1 {
+		font-size: clamp(1.9rem, 5vw, 3rem);
+		margin-bottom: 1.25rem;
+	}
+
+	.etude__chapeau {
+		font-size: 1.15rem;
+		color: var(--encre-douce);
+	}
+
+	.etude__meta {
+		display: grid;
+		gap: 1rem;
+		margin: 2.5rem 0;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--encre);
+		border-bottom: 1px solid var(--encre);
+	}
+
+	.etude__meta dt {
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--accent);
+	}
+
+	.etude__meta dd {
+		margin: 0.2rem 0 0;
+	}
+
+	.etude__reperes {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2.5rem;
+		padding: 0;
+		margin: 0 0 3rem;
+	}
+
+	.etude__reperes li {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.etude__reperes strong {
+		font-family: var(--police-titre);
+		font-size: 2rem;
+		font-weight: 400;
+		color: var(--accent);
+		line-height: 1;
+	}
+
+	.etude__reperes span {
+		font-size: 0.85rem;
+		color: var(--encre-douce);
+	}
+
+	.etude__suite {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--encre);
+	}
+
+	@media (min-width: 48rem) {
+		.etude__meta {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	/* Styles du contenu passé par les pages (slot) */
+	.etude :global(h2) {
+		margin-top: 3rem;
+	}
+
+	.etude :global(h3) {
+		font-size: 1.1rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.etude :global(.etude__modules) {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.etude :global(.etude__modules div) {
+		border-left: 3px solid var(--accent);
+		padding-left: 1rem;
+	}
+
+	.etude :global(.etude__modules p) {
+		margin: 0;
+	}
+
+	.etude :global(.etude__decisions) {
+		padding-left: 1.4rem;
+	}
+
+	.etude :global(.etude__decisions li) {
+		margin-bottom: 1.5rem;
+	}
+
+	@media (min-width: 48rem) {
+		.etude :global(.etude__modules) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

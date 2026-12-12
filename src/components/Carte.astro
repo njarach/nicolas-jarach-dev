@@ -7,21 +7,58 @@ interface Props {
 }
 
 const { experience: e } = Astro.props;
+const miseEnAvant = e.miseEnAvant === true;
 ---
 
-<article class="carte" aria-labelledby={`${e.id}-titre`} data-reveal>
+<article class:list={['carte', { 'carte--large': miseEnAvant }]} aria-labelledby={`${e.id}-titre`} data-reveal>
 	<div class="carte__visuel">
-		<Image src={e.visuel} alt={e.alt} widths={[400, 800]} sizes="(min-width: 48rem) 30rem, 92vw" />
+		<Image
+			src={e.visuel}
+			alt={e.alt}
+			widths={miseEnAvant ? [640, 1280] : [400, 800]}
+			sizes={miseEnAvant ? '(min-width: 60rem) 64rem, 92vw' : '(min-width: 48rem) 30rem, 92vw'}
+		/>
 	</div>
 
 	<div class="carte__texte">
-		<p class="carte__periode">{e.periode}</p>
-		<h3 id={`${e.id}-titre`}>{e.titre}</h3>
-		<p class="carte__accroche">{e.accroche}</p>
-		<p>{e.description}</p>
-		<ul class="carte__technos" aria-label="Technologies">
-			{e.technos.map((t) => <li>{t}</li>)}
-		</ul>
+		<div class="carte__entete">
+			<p class="carte__periode">{e.periode}</p>
+			<h3 id={`${e.id}-titre`}>{e.titre}</h3>
+			<p class="carte__accroche">{e.accroche}</p>
+			<p>{e.description}</p>
+		</div>
+
+		<div class="carte__details">
+			{
+				e.points && (
+					<ul class="carte__points">
+						{e.points.map((point) => (
+							<li>{point}</li>
+						))}
+					</ul>
+				)
+			}
+
+			{e.resultat && <p class="carte__resultat">{e.resultat}</p>}
+
+			<ul class="carte__technos" aria-label="Technologies">
+				{e.technos.map((t) => (
+					<li>{t}</li>
+				))}
+			</ul>
+
+			{
+				e.liens && (
+					<ul class="carte__liens">
+						{e.liens.map((lien) => (
+							<li>
+								<a href={lien.url}>{lien.label}</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
 	</div>
 </article>
 
@@ -72,6 +109,21 @@ const { experience: e } = Astro.props;
 		color: var(--encre-douce);
 	}
 
+	.carte__points {
+		padding-left: 1.1rem;
+		margin: 0 0 1em;
+	}
+
+	.carte__points li {
+		margin-bottom: 0.25rem;
+	}
+
+	.carte__resultat {
+		border-left: 3px solid var(--accent);
+		padding-left: 0.8rem;
+		font-style: italic;
+	}
+
 	.carte__technos {
 		list-style: none;
 		display: flex;
@@ -86,6 +138,39 @@ const { experience: e } = Astro.props;
 		padding: 0.05rem 0.5rem;
 		border: 1px solid var(--accent);
 		color: var(--accent);
+	}
+
+	.carte__liens {
+		list-style: none;
+		padding: 0;
+		margin: 1.25rem 0 0;
+	}
+
+	.carte__liens a {
+		font-family: var(--police-titre);
+	}
+
+	/* Carte mise en avant : bandeau visuel pleine largeur, puis deux colonnes de texte */
+	.carte--large {
+		grid-column: 1 / -1;
+	}
+
+	@media (min-width: 60rem) {
+		.carte--large .carte__visuel :global(img) {
+			aspect-ratio: 12 / 5;
+			object-position: center;
+		}
+
+		.carte--large .carte__texte {
+			display: grid;
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+			gap: 2.5rem 3rem;
+			padding: 2rem 2.25rem 2.25rem;
+		}
+
+		.carte--large h3 {
+			font-size: 1.9rem;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

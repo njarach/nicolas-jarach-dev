@@ -1,6 +1,14 @@
 // Informations générales du site.
 
-// TODO : adresse email de contact (le bouton affiche un TODO tant que cette valeur n'est pas remplie).
-export const CONTACT_EMAIL = 'nicolasjarach@proton.me';
+export const CONTACT_EMAIL: string = 'nicolasjarach@proton.me';
 
-export const PROFILS = [{ nom: 'GitHub', url: 'https://github.com/njarach' }];
+// Déposer un CV PDF dans public/ puis renseigner son chemin (par ex. '/cv-nicolas-jarach.pdf')
+// pour faire apparaître le bouton de téléchargement dans le hero.
+export const CV_URL: string | null = '/cv-nicolas-jarach.pdf';
+
+export const PROFILS = [
+	{ nom: 'GitHub', url: 'https://github.com/njarach' },
+	// À décommenter une fois les profils créés :
+	// { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/…' },
+	// { nom: 'Malt', url: 'https://www.malt.fr/profile/…' },
+];

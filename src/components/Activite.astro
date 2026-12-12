@@ -1,26 +1,27 @@
 ---
 const services = [
-	'Sites vitrines et e-commerce',
-	'Automatisation et outils métier',
-	'Maintenance et dépannage',
-	'Conseil et accompagnement sur l’IA générative',
+	'Développement Symfony (PHP 8, Doctrine, Twig)',
+	'Reprise et maintenance d’applications existantes',
+	'Intégrations et API (REST, PrestaShop)',
+	'Sites et boutiques WordPress / WooCommerce',
+	'Front léger avec htmx, sites statiques avec Astro',
 ];
 ---
 
 <section class="section activite" aria-labelledby="activite-titre">
 	<div class="colonne" data-reveal>
-		<h2 id="activite-titre">Ma mission</h2>
+		<h2 id="activite-titre">Ce que je fais</h2>
+		<p class="activite__devise">Concevoir · Maintenir · Faire durer</p>
 
 		<p>
-			Développeur depuis maintenant 4 ans, j’accompagne les indépendants, les artisans et les
-			petites entreprises dans leur développement numérique : site vitrine, e-commerce,
-			automatisation, création, maintenance… ou ce projet qui vous trotte dans la tête depuis des
-			mois.
+			Je suis développeur backend, spécialisé PHP et Symfony. Pendant trois ans, j’ai fait vivre
+			une application de gestion logistique en production : stocks, commandes fournisseurs,
+			recouvrement, imports PrestaShop.
 		</p>
 		<p>
-			L’IA générative a changé la façon de développer. Les grandes entreprises en profitent déjà
-			à plein. Ma mission : mettre ces outils au service de ceux qui n’ont pas besoin d’un système
-			complexe et coûteux, pour livrer des solutions plus vite et plus simplement.
+			Je travaille aussi bien sur une base existante que sur un projet neuf. Ce qui compte, c’est
+			que l’outil reste simple à comprendre et à faire évoluer sans dépendre de celui qui l’a
+			écrit.
 		</p>
 
 		<ul class="services">
@@ -29,10 +30,13 @@ const services = [
 	</div>
 
 	<aside class="outils" aria-labelledby="outils-titre" data-reveal>
-		<h3 id="outils-titre">Mes outils</h3>
+		<h3 id="outils-titre">Ma stack</h3>
 		<p>
-			Au quotidien : PHP, Symfony, htmx. Mais tous les outils sont valables, je choisis celui qui
-			convient au projet : WordPress, Squarespace, Astro, Java, Angular, Python, Docker…
+			PHP 8, Symfony, Doctrine, MySQL, Twig, htmx, PHPUnit, Git, API REST. Côté sites : WordPress,
+			WooCommerce, Astro.
+		</p>
+		<p class="outils__note">
+			Ce que je ne connais pas encore, je l’apprends — c’est comme ça que j’ai appris le reste.
 		</p>
 	</aside>
 </section>
@@ -42,6 +46,12 @@ const services = [
 		display: grid;
 		gap: 2.5rem;
 		align-items: start;
+	}
+
+	.activite__devise {
+		font-family: var(--police-titre);
+		color: var(--accent);
+		margin-bottom: 1.5rem;
 	}
 
 	.services {
@@ -76,7 +86,13 @@ const services = [
 	}
 
 	.outils p {
-		margin: 0;
+		margin: 0 0 0.75rem;
+	}
+
+	.outils__note {
+		margin-bottom: 0 !important;
+		font-style: italic;
+		color: var(--encre-douce);
 	}
 
 	@media (min-width: 64rem) {

@@ -1,17 +1,36 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-nj.png';
+import { CONTACT_EMAIL, CV_URL } from '../data/site';
 ---
 
 <header class="hero section">
 	<div class="hero__texte">
-		<p class="hero__sur-titre">Toulouse · développeur indépendant</p>
+		<p class="hero__sur-titre">Toulouse · développeur backend PHP / Symfony</p>
 		<h1>Nicolas Jarach</h1>
 		<p class="hero__accroche">
-			Je fabrique des outils numériques à la taille de votre entreprise. Je m'appuie sur les technologies simples, fiables et accessibles pour
-			vous fournir des solutions dont vous avez vraiment besoin.
+			Je conçois et je maintiens des applications métier en PHP et Symfony. Trois ans en production sur une application de gestion logistique,
+			de la première ligne de code à la maintenance.
 		</p>
-		<p class="hero__trio">Créer · Améliorer · Automatiser</p>
+
+		<p class="hero__statut">
+			<span class="hero__point" aria-hidden="true"></span>
+			Disponibilité immédiate · CDI ou freelance
+		</p>
+
+		<p class="hero__mobilite">Mobilité : Toulouse, Lyon, Bourg-en-Bresse, Bordeaux</p>
+
+		<p class="hero__actions">
+			<a class="bouton" href={`mailto:${CONTACT_EMAIL}`}>Écrire un email</a>
+			{
+				CV_URL && (
+					<a class="hero__lien" href={CV_URL}>
+						Télécharger le CV
+					</a>
+				)
+			}
+			<a class="hero__lien" href="#realisations">Voir les réalisations</a>
+		</p>
 	</div>
 
 	<div class="hero__logo">
@@ -42,15 +61,47 @@ import logo from '../assets/logo-nj.png';
 
 	.hero__accroche {
 		font-size: 1.2rem;
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.25rem;
 	}
 
-	.hero__trio {
+	.hero__statut {
+		display: inline-flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+		margin: 0 0 0.5rem;
+		padding: 0.3rem 0.7rem;
+		border: 1px solid var(--accent);
+		background: var(--accent-clair);
+		color: var(--accent);
+		font-size: 0.9rem;
+		line-height: 1.35;
+	}
+
+	.hero__mobilite {
+		font-size: 0.9rem;
 		color: var(--encre-douce);
-		padding-top: 1rem;
-		border-top: 1px solid var(--encre);
-		display: inline-block;
+		margin: 0 0 1.5rem;
+	}
+
+	.hero__point {
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-top: 0.35rem;
+		border-radius: 50%;
+		background: var(--accent);
+		flex: none;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.5rem;
 		margin: 0;
+	}
+
+	.hero__lien {
+		font-family: var(--police-titre);
 	}
 
 	.hero__logo {
@@ -68,6 +119,14 @@ import logo from '../assets/logo-nj.png';
 			grid-template-columns: 1fr auto;
 			gap: 4rem;
 			min-height: min(80vh, 42rem);
+		}
+
+		.hero__statut {
+			align-items: center;
+		}
+
+		.hero__point {
+			margin-top: 0;
 		}
 	}
 </style>

@@ -1,0 +1,57 @@
+---
+import EtudeDeCas from '../../layouts/EtudeDeCas.astro';
+
+const meta = [
+	{ label: 'Rôle', valeur: 'Création du site, mise en ligne, accompagnement sur le contenu' },
+	{ label: 'Période', valeur: '2026' },
+	{ label: 'Contexte', valeur: 'Mission ponctuelle, puis suivi' },
+	{ label: 'Stack', valeur: 'WordPress, WooCommerce, Stripe' },
+];
+---
+
+<EtudeDeCas
+	titre="Une vitrine et une boutique en ligne pour un atelier de cuir et de coutellerie"
+	surTitre="Étude de cas · L’Atelier Utopique"
+	chapeau="Un atelier-boutique de Fontenay-le-Comte voulait un site à son image, une vraie boutique en ligne, et la possibilité de le faire vivre sans repasser par un développeur à chaque changement."
+	description="Création d’une vitrine et d’une boutique en ligne WooCommerce avec paiement Stripe pour L’Atelier Utopique, artisan du cuir et coutelier à Fontenay-le-Comte."
+	meta={meta}
+>
+	<h2>Le besoin</h2>
+	<p>
+		L’Atelier Utopique travaille le cuir et la coutellerie, dans une boutique du centre de
+		Fontenay-le-Comte. Le site devait montrer le travail, présenter les créations et permettre
+		d’acheter en ligne — sans transformer un atelier artisanal en usine à gaz e-commerce.
+	</p>
+
+	<h2>Ce que j’ai fait</h2>
+	<ul>
+		<li>Vitrine et boutique WooCommerce, avec paiement par carte via Stripe.</li>
+		<li>Une structure de contenu simple : l’atelier, les créations, le contact.</li>
+		<li>Mise en ligne, puis suivi du projet : contenu et petites évolutions.</li>
+	</ul>
+
+	<h2>Deux choix</h2>
+	<ol class="etude__decisions">
+		<li>
+			<h3>WooCommerce plutôt qu’une plateforme fermée.</h3>
+			<p>
+				Le site reste chez elle. Pas d’abonnement à une plateforme, pas de catalogue enfermé
+				ailleurs : elle garde la main sur ses produits et ses données. Et si le projet évolue,
+				on n’a pas à tout déménager.
+			</p>
+		</li>
+		<li>
+			<h3>Un contenu pensé pour être suivi dans le temps.</h3>
+			<p>
+				Un site d’artisan vit : nouvelles pièces, photos, horaires. L’objectif n’était pas de
+				livrer une pièce figée, mais un site qu’on peut faire évoluer sans refonte.
+			</p>
+		</li>
+	</ol>
+
+	<h2>Le résultat</h2>
+	<p>
+		Le site est en ligne, la boutique encaisse les paiements par carte, et je continue de suivre
+		le projet : contenu, questions du quotidien, petites évolutions.
+	</p>
+</EtudeDeCas>

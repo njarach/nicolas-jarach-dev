@@ -1,0 +1,54 @@
+---
+import EtudeDeCas from '../../layouts/EtudeDeCas.astro';
+
+const meta = [
+	{ label: 'Rôle', valeur: 'Migration du contenu, passage sous WordPress, refonte de la navigation' },
+	{ label: 'Période', valeur: '2026' },
+	{ label: 'Contexte', valeur: 'Mission ponctuelle, puis suivi' },
+	{ label: 'Stack', valeur: 'WordPress, HTML, import de contenu' },
+];
+
+const reperes = [{ valeur: 'Des centaines', label: 'de pages reprises' }];
+---
+
+<EtudeDeCas
+	titre="Des centaines de pages, de Dreamweaver 2010 à WordPress"
+	surTitre="Étude de cas · Jean-Luc Delblat"
+	chapeau="Un vieux site statique en .htm, réalisé sous Dreamweaver 2010, à reprendre entièrement — sans perdre le contenu et avec une navigation enfin lisible."
+	description="Migration d’un ancien site de plusieurs centaines de pages en .htm (Dreamweaver 2010) vers WordPress, avec une navigation repensée, pour Jean-Luc Delblat, écrivain, journaliste et réalisateur."
+	meta={meta}
+	reperes={reperes}
+>
+	<h2>Le point de départ</h2>
+	<p>
+		Le site existait déjà : des centaines de pages statiques en .htm, produites sous Dreamweaver 2010.
+		Le contenu était là — des années de reportages, de livres et de documentaires — mais chaque
+		page vivait pour elle-même. La navigation ne suivait plus, et la moindre mise à jour demandait
+		de toucher au HTML à la main.
+	</p>
+
+	<h2>Ce que j’ai fait</h2>
+	<ul>
+		<li>Export et reprise des centaines de pages .htm.</li>
+		<li>Passage du contenu sous WordPress, en conservant les textes existants.</li>
+		<li>Navigation repensée par type de contenu : livres, documentaires, reportages.</li>
+		<li>Mise en ligne et suivi du site.</li>
+	</ul>
+
+	<h2>Un choix</h2>
+	<ol class="etude__decisions">
+		<li>
+			<h3>WordPress, pour sortir du HTML édité à la main.</h3>
+			<p>
+				L’auteur publie quand il veut, sans toucher au code, et le site peut évoluer sans
+				repartir de zéro. C’est le bon outil quand le contenu est le cœur du projet.
+			</p>
+		</li>
+	</ol>
+
+	<h2>Le résultat</h2>
+	<p>
+		Des centaines de pages reprises, une navigation simplifiée et un site que l’auteur peut faire vivre
+		lui-même. Je continue de suivre le projet et d’aider sur le contenu.
+	</p>
+</EtudeDeCas>

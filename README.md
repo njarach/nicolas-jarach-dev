@@ -23,9 +23,14 @@ src/
 │   ├── experiences.ts   # les cartes du portfolio
 │   └── site.ts          # email de contact, liens vers les profils
 ├── layouts/Base.astro   # <head>, polices, script d'apparition au scroll
-├── pages/index.astro
+├── pages/
+│   ├── index.astro            # page unique
+│   └── etudes-de-cas/         # alm-automation, atelier-utopique, jean-luc-delblat
 └── styles/global.css    # couleurs, polices, styles communs
 ```
+
+Le dossier `docs/carriere/` contient les textes hors site (profil Malt, posts LinkedIn,
+prospection ESN, plan de compétences). Il n'est pas publié.
 
 ## Ajouter une expérience
 
