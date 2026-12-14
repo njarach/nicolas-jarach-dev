@@ -66,7 +66,7 @@ export const experiences: Experience[] = [
 		accroche: 'Une vitrine et une boutique pour un atelier de cuir et de coutellerie en Vendée.',
 		description:
 			'Création et mise en ligne du site, avec boutique en ligne et paiement par carte. Je continue de suivre le projet et d’aider sur le contenu.',
-		technos: ['WordPress', 'WooCommerce', 'Stripe'],
+		technos: ['WordPress', 'WooCommerce'],
 		visuel: atelierUtopique,
 		alt: 'Page d’accueil du site de L’Atelier Utopique, artisan du cuir et coutelier à Fontenay-le-Comte',
 		liens: [

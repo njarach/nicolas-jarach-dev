@@ -46,7 +46,7 @@
 ```
 Bonjour [Prénom],
 
-Je m'appelle Nicolas Jarach, développeur backend PHP/Symfony à Toulouse, disponible
+Je m'appelle Nicolas Jarach, développeur web PHP/Symfony à Toulouse, disponible
 immédiatement pour une mission ou un CDI.
 
 Pendant trois ans, j'ai conçu et maintenu une application de gestion logistique en Symfony
@@ -90,7 +90,7 @@ profil si ça vous intéresse ?
 ```
 Merci pour l'ajout.
 
-Je suis développeur backend PHP/Symfony, 3 ans en prod sur une application de gestion
+Je suis développeur web PHP/Symfony, 3 ans en prod sur une application de gestion
 logistique (Symfony, Doctrine, MySQL, htmx). Je cherche une mission ou un CDI à Toulouse
 ou en remote.
 

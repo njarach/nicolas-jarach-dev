@@ -38,7 +38,7 @@ Ce que j'en retiens, en trois choses :
 L'application a tourné en production jusqu'en décembre 2025. J'ai écrit une étude de cas
 complète (contexte, décisions, résultat) — lien en commentaire.
 
-Et si vous cherchez un développeur backend PHP/Symfony, à Toulouse ou en remote, je suis
+Et si vous cherchez un développeur web PHP/Symfony, à Toulouse ou en remote, je suis
 disponible. Mon mail est dans mon profil.
 ```
 
@@ -53,7 +53,7 @@ L'étude de cas complète : https://nicolas-jarach-dev.fr/etudes-de-cas/alm-auto
 ## Post 2 — « je cherche un CDI » (deux semaines plus tard)
 
 ```
-Je cherche un CDI de développeur backend PHP/Symfony, à Toulouse ou en remote.
+Je cherche un CDI de développeur web PHP/Symfony, à Toulouse ou en remote.
 
 Ce que j'apporte, concrètement :
 
@@ -81,7 +81,7 @@ Mon site et mon étude de cas : https://nicolas-jarach-dev.fr
 ## Variante courte (pour un commentaire ou un message privé)
 
 ```
-Développeur backend PHP/Symfony, 3 ans en prod sur une application métier (stocks, commandes,
+Développeur web PHP/Symfony, 3 ans en prod sur une application métier (stocks, commandes,
 recouvrement). Je cherche un CDI à Toulouse ou en remote. Je reprends et fais évoluer des
 applications existantes sans tout réécrire. Étude de cas : nicolas-jarach-dev.fr
 ```

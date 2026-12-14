@@ -27,7 +27,7 @@ Immédiate · 2 à 5 jours par semaine · Toulouse ou remote
 ## Description longue
 
 ```
-Développeur backend PHP/Symfony, basé à Toulouse.
+Développeur web PHP/Symfony, basé à Toulouse.
 
 Pendant trois ans, j'ai conçu, mis en production et maintenu une application de gestion
 logistique pour un e-commerce de plus de 10 000 références : stocks, commandes fournisseurs,
@@ -61,7 +61,7 @@ PHP · Symfony · Doctrine ORM · MySQL · Twig · htmx · API REST · PHPUnit �
 
 1. **ALM Automation — application de gestion logistique** (3 ans, Symfony)
    → `nicolas-jarach-dev.fr/etudes-de-cas/alm-automation/`
-2. **L'Atelier Utopique** — vitrine + boutique WooCommerce + Stripe
+2. **L'Atelier Utopique** — vitrine + boutique WooCommerce
    → `latelierutopique.fr` et `nicolas-jarach-dev.fr/etudes-de-cas/atelier-utopique/`
 3. **Jean-Luc Delblat** — site WordPress, lien vers `jeanlucdelblat.fr`
    → `nicolas-jarach-dev.fr/etudes-de-cas/jean-luc-delblat/`
