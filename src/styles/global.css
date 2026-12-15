@@ -84,14 +84,14 @@ img {
 
 /* Section générique */
 .section {
-	padding: 4rem 1.25rem;
+	padding: 2rem 1.25rem;
 	max-width: 68rem;
 	margin: 0 auto;
 }
 
 @media (min-width: 48rem) {
 	.section {
-		padding: 6rem 2rem;
+		padding: 3rem 2rem;
 	}
 }
 
