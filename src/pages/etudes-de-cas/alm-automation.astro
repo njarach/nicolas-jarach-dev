@@ -55,30 +55,34 @@ const reperes = [
 		</div>
 	</div>
 
-	<h2>Trois décisions techniques</h2>
+	<h2>Trois choix</h2>
 	<ol class="etude__decisions">
-		<li>
-			<h3>Rendre le HTML côté serveur, pas un SPA.</h3>
-			<p>
-				Twig pour les pages, htmx pour les interactions ponctuelles. Une application interne
-				n’a pas besoin d’un framework front complet : moins de code, moins de dépendances, et
-				un projet plus simple à reprendre dans deux ans.
-			</p>
-		</li>
-		<li>
-			<h3>Passer par l’API PrestaShop plutôt que lire sa base.</h3>
-			<p>
-				L’API est un contrat public, la base ne l’est pas. Le jour où PrestaShop évolue,
-				l’application ne casse pas au premier changement de schéma.
-			</p>
-		</li>
-		<li>
-			<h3>Doctrine et des migrations pour le schéma.</h3>
-			<p>
-				Chaque évolution de la base est un fichier versionné et rejouable. Les environnements
-				restent alignés et une mise en production ne dépend pas de la mémoire de quelqu’un.
-			</p>
-		</li>
+    <li>
+        <h3>Un monolithe modulaire plutôt qu'une architecture microservices.</h3>
+            <p>
+                Les fonctionnalités sont regroupées dans une seule application Symfony,
+                mais organisées en modules distincts. Le besoin ne justifiait pas la complexité d'une architecture microservice complexe. La séparation
+                claire des responsabilités est conservée.
+            </p>
+    </li>
+    <li>
+        <h3>Une interface rendue côté serveur, enrichie par htmx.</h3>
+            <p>
+                Twig assure le rendu des pages et htmx gère les interactions
+                dynamiques. Cette approche permet de proposer une interface réactive
+                sans multiplier les couches techniques ni maintenir une application
+                front-end indépendante.
+            </p>
+    </li>
+    <li>
+        <h3>Des intégrations isolées derrière des connecteurs.</h3>
+            <p>
+                Les échanges avec PrestaShop passent par son API plutôt que par
+                un accès direct à sa base de données. Le connecteur centralise les
+                échanges et évite de disperser les dépendances à un outil tiers
+                dans le reste de l'application.
+            </p>
+    </li>
 	</ol>
 
 	<h2>Le résultat</h2>
